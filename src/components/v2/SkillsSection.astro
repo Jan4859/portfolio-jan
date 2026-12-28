@@ -1,0 +1,32 @@
+---
+import { skillGroups } from "../../data/portfolio";
+import SectionHeading from "./SectionHeading.astro";
+import SkillCard from "./SkillCard.astro";
+---
+
+<section id="skills" class="w-full scroll-mt-8 bg-ground">
+  <div class="mx-auto w-full max-w-[1440px] px-6 py-20 md:px-10 lg:py-[112px] xl:px-20">
+    <SectionHeading
+      title="Skills & Stack"
+      description="An engineering map of technologies and tooling, prioritized by backend specialization."
+    />
+
+    <div class="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-12">
+      {
+        skillGroups.map((group) => (
+          <SkillCard
+            eyebrow={group.eyebrow}
+            title={group.title}
+            description={group.description}
+            tags={group.tags}
+            note={group.note}
+            noteMetric={group.noteMetric}
+            featured={group.featured}
+            tabletSpan={group.tabletSpan}
+            desktopSpan={group.desktopSpan}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

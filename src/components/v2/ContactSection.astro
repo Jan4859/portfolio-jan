@@ -1,0 +1,31 @@
+---
+import { contact } from "../../data/portfolio";
+import ButtonLink from "./ButtonLink.astro";
+import TextLink from "./TextLink.astro";
+---
+
+<section id="contact" class="w-full scroll-mt-8 bg-surface">
+  <div class="mx-auto w-full max-w-[1440px] px-6 pb-20 pt-20 md:px-10 lg:pt-[112px] xl:px-20">
+    <h2 class="mb-6 text-[32px] font-bold leading-tight tracking-tight text-ink lg:text-[36px]">
+      Hiring a full-stack developer?
+    </h2>
+
+    <p class="mb-12">
+      <a
+        href={contact.emailHref}
+        class="inline-flex min-h-[44px] items-center break-words rounded text-[clamp(2rem,9vw,5.25rem)] font-bold leading-none tracking-tight text-burgundy underline-offset-8 transition-colors duration-150 hover:text-burgundy-hover hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ink active:text-burgundy-active"
+      >
+        {contact.email}
+      </a>
+    </p>
+
+    <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-8">
+      <ButtonLink href={contact.emailHref}>Email Juan</ButtonLink>
+      <TextLink href={contact.linkedIn}>View LinkedIn</TextLink>
+    </div>
+  </div>
+
+  <footer class="mx-auto w-full max-w-[1440px] px-6 pb-12 md:px-10 xl:px-20">
+    <p class="text-[16px] leading-relaxed text-ink-muted">© 2026 Juan Jose Diaz Hurtado</p>
+  </footer>
+</section>

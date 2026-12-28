@@ -1,0 +1,39 @@
+---
+import "../styles/v2.css";
+
+const title = "Juan Diaz — Full-stack Developer";
+const description =
+  "Full-stack developer building fast, accessible web applications. Open to full-time roles in Warsaw or remote.";
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : Astro.url.toString();
+const socialImage = Astro.site
+  ? new URL("/fav.png", Astro.site).toString()
+  : "/fav.png";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/fav.png" />
+    <meta name="theme-color" content="#6B1530" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+  </head>
+  <body class="min-h-screen bg-ground font-sans text-ink antialiased">
+    <slot />
+  </body>
+</html>

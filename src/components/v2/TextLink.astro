@@ -1,0 +1,24 @@
+---
+interface Props {
+  href: string;
+  variant?: "ink" | "burgundy" | "white";
+  class?: string;
+}
+
+const { href, variant = "ink", class: className = "" } = Astro.props;
+
+const variants = {
+  ink: "text-ink hover:text-burgundy active:text-burgundy-active focus-visible:outline-ink",
+  burgundy:
+    "text-burgundy hover:text-burgundy-hover active:text-burgundy-active focus-visible:outline-ink",
+  white:
+    "text-white hover:text-on-burgundy-muted active:text-on-burgundy-muted focus-visible:outline-white",
+};
+---
+
+<a
+  href={href}
+  class={`inline-flex min-h-[44px] items-center rounded text-[18px] font-medium underline underline-offset-4 transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] ${variants[variant]} ${className}`}
+>
+  <slot />
+</a>

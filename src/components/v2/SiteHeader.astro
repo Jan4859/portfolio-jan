@@ -1,0 +1,170 @@
+---
+import { contact, navigation } from "../../data/portfolio";
+import ButtonLink from "./ButtonLink.astro";
+---
+
+<header id="top" class="w-full bg-surface">
+  <div
+    class="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-4 px-6 md:px-10 lg:h-[88px] xl:px-20"
+  >
+    <a
+      href="#top"
+      class="inline-flex min-h-[44px] items-center rounded text-[20px] font-bold tracking-tight text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ink"
+    >
+      Juan Diaz
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-10 lg:flex">
+      {
+        navigation.map((item) => (
+          <a
+            href={item.href}
+            class="inline-flex min-h-[44px] items-center rounded text-[18px] font-medium text-ink underline-offset-4 transition-colors duration-150 hover:text-burgundy hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ink active:text-burgundy-active"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden lg:block">
+      <ButtonLink href={contact.emailHref} class="px-7">
+        Email Juan
+      </ButtonLink>
+    </div>
+
+    <button
+      id="menu-open-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="inline-flex min-h-[44px] min-w-[44px] items-center justify-end rounded px-1 text-[18px] font-semibold text-ink underline underline-offset-4 transition-colors duration-150 hover:text-burgundy focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ink active:text-burgundy-active lg:hidden"
+    >
+      Menu
+    </button>
+  </div>
+</header>
+
+<div
+  id="mobile-menu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation"
+  aria-hidden="true"
+  class="mobile-menu fixed inset-0 z-50 hidden flex-col justify-between gap-6 overflow-y-auto overscroll-contain bg-burgundy px-6 text-white"
+>
+  <div class="mx-auto flex h-[72px] w-full shrink-0 items-center justify-between gap-4">
+    <span class="text-[20px] font-bold tracking-tight text-white">Juan Diaz</span>
+    <button
+      id="menu-close-btn"
+      type="button"
+      class="inline-flex min-h-[44px] min-w-[44px] items-center justify-end rounded px-1 text-[18px] font-semibold text-white underline underline-offset-4 transition-colors duration-150 hover:text-on-burgundy-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white"
+    >
+      Close
+    </button>
+  </div>
+
+  <nav aria-label="Mobile navigation" class="mx-auto flex w-full shrink-0 flex-col gap-2">
+    {
+      navigation.map((item) => (
+        <a
+          href={item.href}
+          class="menu-nav-link inline-flex min-h-[64px] items-center rounded text-[40px] font-bold leading-none tracking-tight text-white transition-colors duration-150 hover:text-on-burgundy-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white"
+        >
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="mx-auto w-full shrink-0 pt-4">
+    <ButtonLink href={contact.emailHref} variant="white" class="w-full">
+      Email Juan
+    </ButtonLink>
+  </div>
+</div>
+
+<script>
+  const openBtn = document.getElementById("menu-open-btn");
+  const closeBtn = document.getElementById("menu-close-btn");
+  const menu = document.getElementById("mobile-menu");
+  const pageHeader = document.getElementById("top");
+  const pageMain = document.querySelector("main");
+  const navLinks = menu ? menu.querySelectorAll(".menu-nav-link") : [];
+  let hideTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const setBackgroundInert = (inert: boolean) => {
+    if (pageHeader) pageHeader.inert = inert;
+    if (pageMain) pageMain.inert = inert;
+  };
+
+  const openMenu = () => {
+    if (!menu || !openBtn || !closeBtn) return;
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = null;
+    }
+
+    menu.classList.remove("hidden");
+    menu.classList.add("flex");
+    menu.setAttribute("aria-hidden", "false");
+    openBtn.setAttribute("aria-expanded", "true");
+    setBackgroundInert(true);
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+
+    if (prefersReducedMotion()) {
+      menu.classList.add("is-open");
+    } else {
+      requestAnimationFrame(() => menu.classList.add("is-open"));
+    }
+    closeBtn.focus();
+  };
+
+  const closeMenu = ({ restoreFocus = true } = {}) => {
+    if (!menu || !openBtn || menu.classList.contains("hidden")) return;
+
+    menu.classList.remove("is-open");
+    menu.setAttribute("aria-hidden", "true");
+    openBtn.setAttribute("aria-expanded", "false");
+    setBackgroundInert(false);
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+
+    const finishClose = () => {
+      menu.classList.remove("flex");
+      menu.classList.add("hidden");
+      hideTimer = null;
+    };
+
+    if (prefersReducedMotion()) {
+      finishClose();
+    } else {
+      hideTimer = setTimeout(finishClose, 160);
+    }
+
+    if (restoreFocus) openBtn.focus();
+  };
+
+  if (openBtn && closeBtn && menu) {
+    openBtn.addEventListener("click", openMenu);
+    closeBtn.addEventListener("click", () => closeMenu());
+    navLinks.forEach((link) =>
+      link.addEventListener("click", () => closeMenu({ restoreFocus: false })),
+    );
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.getAttribute("aria-hidden") === "false") {
+        closeMenu();
+      }
+    });
+
+    window
+      .matchMedia("(min-width: 1024px)")
+      .addEventListener("change", (event) => {
+        if (event.matches) closeMenu({ restoreFocus: false });
+      });
+  }
+</script>

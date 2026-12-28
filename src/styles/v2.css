@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+@theme {
+  --color-ground: #ffffff;
+  --color-surface: #f0ecee;
+  --color-ink: #21161a;
+  --color-ink-muted: #5e4e54;
+  --color-burgundy: #6b1530;
+  --color-burgundy-hover: #561026;
+  --color-burgundy-active: #420b1c;
+  --color-on-burgundy-muted: #f0d5dc;
+  --color-frame-border: #8a757c;
+  --font-sans: "Atkinson Hyperlegible Next Variable", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.mobile-menu {
+  opacity: 0;
+  transition: opacity 160ms ease;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.mobile-menu.is-open {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

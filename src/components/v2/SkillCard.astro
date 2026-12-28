@@ -1,0 +1,99 @@
+---
+interface Tag {
+  label: string;
+  emphasized: boolean;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  tags: Tag[];
+  note?: string;
+  noteMetric?: string;
+  featured?: boolean;
+  tabletSpan?: string;
+  desktopSpan: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  tags,
+  note,
+  noteMetric,
+  featured = false,
+  tabletSpan = "md:col-span-1",
+  desktopSpan,
+} = Astro.props;
+---
+
+<article
+  class={`flex flex-col rounded ${tabletSpan} ${desktopSpan} ${
+    featured
+      ? "border-2 border-burgundy bg-surface p-7 lg:p-8"
+      : "border border-frame-border bg-ground p-6"
+  }`}
+>
+  <p
+    class={`mb-3 text-[16px] font-semibold tracking-tight ${
+      featured ? "text-burgundy" : "text-ink-muted"
+    }`}
+  >
+    {eyebrow}
+  </p>
+  <h3
+    class={`font-bold leading-tight tracking-tight text-ink ${
+      featured ? "mb-3 text-[28px]" : title.length > 18 ? "mb-3 text-[24px]" : "mb-2 text-[22px]"
+    }`}
+  >
+    {title}
+  </h3>
+  <p class={`text-[18px] leading-relaxed text-ink-muted ${featured ? "mb-6 max-w-[54ch]" : "mb-5"}`}>
+    {description}
+  </p>
+
+  <ul
+    class={`flex flex-wrap gap-2 ${featured ? "mb-8" : "mb-6"} ${!note && !featured ? "mt-auto pt-2" : ""}`}
+    aria-label={`${title} technologies`}
+  >
+    {
+      tags.map((tag) => (
+        <li
+          class={`inline-flex items-center rounded border px-3.5 py-1.5 text-[16px] ${
+            tag.emphasized
+              ? "border-burgundy bg-ground font-semibold text-burgundy"
+              : `border-frame-border font-medium text-ink ${featured ? "bg-ground" : "bg-surface"}`
+          }`}
+        >
+          {tag.label}
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    note && featured && (
+      <div class="mt-auto flex w-full items-center gap-3 rounded border border-frame-border bg-ground px-4 py-3">
+        <svg
+          aria-hidden="true"
+          class="h-4 w-4 shrink-0 text-burgundy"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9.5 1.5L3.5 9h4.5l-1.5 5.5L12.5 7H8l1.5-5.5z" />
+        </svg>
+        <p class="text-[16px] leading-snug text-ink">
+          {note} <strong class="font-bold text-burgundy">{noteMetric}</strong>
+        </p>
+      </div>
+    )
+  }
+
+  {note && !featured && <p class="mt-auto text-[16px] leading-relaxed text-ink-muted">{note}</p>}
+</article>
